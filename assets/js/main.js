@@ -63,6 +63,35 @@
   };
   live(); setInterval(live, 60000);
 
+  /* ---- Золотая пыль и лёгкий параллакс на первом экране ---- */
+  const cv = $('#dust'), hero = $('.hero');
+  if (cv && hero && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const ctx = cv.getContext('2d'); let W = 0, H = 0, run = true, mx = 0, my = 0;
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const size = () => { W = hero.clientWidth; H = hero.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    size(); addEventListener('resize', size);
+    const N = innerWidth < 700 ? 34 : 70;
+    const mk = (init) => ({ x: Math.random() * W, y: init ? Math.random() * H : H + 20, r: 0.6 + Math.pow(Math.random(), 2.4) * 5, v: 0.08 + Math.random() * 0.3, ph: Math.random() * 6.28, sw: 0.2 + Math.random() * 0.6, a: 0.25 + Math.random() * 0.6 });
+    const ps = Array.from({ length: N }, () => mk(true));
+    const draw = t => {
+      if (!run) return;
+      ctx.clearRect(0, 0, W, H);
+      for (const p of ps) {
+        p.y -= p.v; p.x += Math.sin(t / 1800 + p.ph) * p.sw * 0.4;
+        if (p.y < -20) Object.assign(p, mk(false));
+        const tw = 0.55 + 0.45 * Math.sin(t / 700 + p.ph), x = p.x + mx * p.r * 3, y = p.y + my * p.r * 3;
+        const g = ctx.createRadialGradient(x, y, 0, x, y, p.r * 3);
+        g.addColorStop(0, `rgba(240,205,150,${p.a * tw})`); g.addColorStop(0.35, `rgba(226,190,140,${p.a * tw * 0.4})`); g.addColorStop(1, 'rgba(226,190,140,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, p.r * 3, 0, 6.283); ctx.fill();
+      }
+      requestAnimationFrame(draw);
+    };
+    new IntersectionObserver(([e]) => { const was = run; run = e.isIntersecting; if (run && !was) requestAnimationFrame(draw); }).observe(hero);
+    requestAnimationFrame(draw);
+    const bg = $('#heroBg img');
+    hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width - 0.5; my = (e.clientY - r.top) / r.height - 0.5; bg.style.translate = `${-mx * 18}px ${-my * 12}px`; });
+  }
+
   /* ---- Нижняя панель на телефоне появляется после первого экрана ---- */
   const dockSync = () => body.classList.toggle('dock-on', scrollY > innerHeight * 0.7);
   dockSync(); addEventListener('scroll', dockSync, { passive: true });

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LUMÉA — студия бровей и ресниц в Москве</title>
 <meta name="description" content="LUMÉA — студия бровей и ресниц на Малой Бронной: архитектура и окрашивание бровей, ламинирование и наращивание ресниц. Цены, работы, адрес и телефон.">
-<meta name="theme-color" content="#FBF5F0">
+<meta name="theme-color" content="#130B0A">
 <meta property="og:type" content="website">
 <meta property="og:title" content="LUMÉA — студия бровей и ресниц">
 <meta property="og:description" content="Архитектура бровей, ламинирование и наращивание ресниц. Малая Бронная, 12.">
@@ -13,7 +13,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Prata&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BeautySalon","name":"LUMÉA","description":"Студия бровей и ресниц","image":"assets/img/og.jpg","telephone":"+7 999 120-45-67","priceRange":"₽₽","address":{"@type":"PostalAddress","streetAddress":"ул. Малая Бронная, 12","addressLocality":"Москва","addressCountry":"RU"},"openingHours":"Mo-Su 10:00-21:00"}
@@ -45,30 +45,33 @@
 
 <!-- HERO -->
 <section class="hero" aria-labelledby="h1">
+  <div class="hero-bg" id="heroBg"><img src="assets/img/hero-eye.jpg" alt="Крупный план глаза с аккуратной бровью и длинными ресницами" width="968" height="1232" fetchpriority="high"></div>
+  <div class="hero-shade"></div>
+  <canvas class="dust" id="dust" aria-hidden="true"></canvas>
+  <p class="ghost" aria-hidden="true">Взгляд</p>
   <div class="hero-in">
     <div class="hero-txt">
       <p class="live" data-live><span class="dot"></span><span>Ежедневно 10:00–21:00</span></p>
-      <p class="eyebrow">Студия бровей и ресниц, Москва</p>
-      <h1 id="h1"><span class="ln"><span>Брови по вашему</span></span><span class="ln"><span>лицу, а не</span></span><span class="ln"><span>по шаблону</span></span></h1>
-      <p class="lead">Архитектура и окрашивание бровей, ламинирование и наращивание ресниц. Небольшая студия на Малой Бронной: два мастера и запись с запасом по времени.</p>
+      <p class="eyebrow">Студия бровей и ресниц на Малой Бронной</p>
+      <h1 id="h1"><span class="ln"><span>Брови и ресницы</span></span><span class="ln"><span>по вашему лицу</span></span></h1>
+      <p class="lead">Архитектура и окрашивание бровей, ламинирование и наращивание ресниц. Два мастера, запись с запасом по времени, без конвейера.</p>
       <div class="cta">
         <a class="btn btn-berry btn-lg" data-tel href="tel:+79991204567">Позвонить</a>
         <a class="btn btn-ghost btn-lg" data-wa href="https://wa.me/79991204567">WhatsApp</a>
       </div>
-      <p class="note">Скидка 15% на первый визит</p>
     </div>
-    <figure class="leaf-wrap">
-      <div class="leaf"><img src="assets/img/work-makeup.jpg" alt="Девушка с выразительными ресницами и аккуратными бровями" width="1200" height="900" fetchpriority="high"></div>
-      <div class="sticker"><small>Брови</small><b>от 1 500 ₽</b></div>
-      <div class="tag">Ресницы и брови</div>
-    </figure>
+    <aside class="glass" aria-label="Популярная услуга">
+      <small>Часто выбирают</small>
+      <strong>Ламинирование ресниц</strong>
+      <small>Изгиб и питание, без наращивания</small>
+      <div class="gp"><span>60 мин</span><b>2 900 ₽</b></div>
+      <a href="#services">Смотреть весь прайс</a>
+    </aside>
   </div>
-  <ul class="facts">
-    <li><b>С 2019 года</b><span>работаем на Малой Бронной</span></li>
-    <li><b>Два кресла</b><span>без очередей в коридоре</span></li>
-    <li><b>Одноразовые расходники</b><span>инструменты стерилизуем</span></li>
-  </ul>
+  <span class="scroll" aria-hidden="true"></span>
 </section>
+
+<div class="marq" aria-hidden="true"><div class="marq-t"><span>Архитектура бровей</span><span>Ламинирование ресниц</span><span>Окрашивание</span><span>Наращивание 2D–3D</span><span>Уход за бровями</span><span>Архитектура бровей</span><span>Ламинирование ресниц</span><span>Окрашивание</span><span>Наращивание 2D–3D</span><span>Уход за бровями</span></div></div>
 
 <!-- SERVICES -->
 <section class="sec" id="services" aria-labelledby="h-serv">
@@ -131,9 +134,8 @@
   <div class="wrap">
     <div class="head"><h2 id="h-works">Работы</h2><p>Снимки при дневном свете и без сильной обработки.</p></div>
     <div class="grid">
-      <button class="ph p1" type="button" data-lb="assets/img/work-brows.jpg" data-cap="Окрашивание и коррекция бровей"><img src="assets/img/work-brows.jpg" alt="Крупный план брови и глаза после оформления" loading="lazy" style="object-position:45% 55%"><span>Брови</span></button>
-      <button class="ph p2" type="button" data-lb="assets/img/work-lashes.jpg" data-cap="Ламинирование ресниц"><img src="assets/img/work-lashes.jpg" alt="Ресницы и бровь после ламинирования" loading="lazy"><span>Ресницы</span></button>
-      <button class="ph p3" type="button" data-lb="assets/img/hero.jpg" data-cap="Коррекция и окрашивание бровей"><img src="assets/img/hero.jpg" alt="Девушка с аккуратными бровями" loading="lazy" style="object-position:50% 24%"><span>Брови и образ</span></button>
+      <button class="ph p1" type="button" data-lb="assets/img/hero.jpg" data-cap="Коррекция и окрашивание бровей"><img src="assets/img/hero.jpg" alt="Девушка с аккуратными бровями" loading="lazy" style="object-position:50% 24%"><span>Брови <small>от 1 500 ₽</small></span></button>
+      <button class="ph p2" type="button" data-lb="assets/img/work-makeup.jpg" data-cap="Наращивание ресниц 2D"><img src="assets/img/work-makeup.jpg" alt="Девушка с наращёнными ресницами и стрелкой" loading="lazy" style="object-position:58% 40%"><span>Ресницы <small>от 2 900 ₽</small></span></button>
     </div>
     <p class="more">Больше работ — в <a class="link" data-tg href="https://t.me/lumea_studio" target="_blank" rel="noopener">Telegram</a></p>
   </div>
