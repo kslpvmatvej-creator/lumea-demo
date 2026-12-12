@@ -8,6 +8,8 @@
   --sans:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 *{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+.no-phone .dock{display:none!important}.hours-note{font-size:16px;color:var(--muted)}
 html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
 body{font:400 17px/1.65 var(--sans);color:var(--ink);background:var(--pearl);overflow-x:hidden}
 img{display:block;max-width:100%}
